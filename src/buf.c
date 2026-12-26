@@ -73,7 +73,7 @@ int buf_append(struct buf *subject, const char *source, const size_t length) {
       (subject->dat != subject->alloc) &&
       ((subject->len + length) > subject->cap)
   ) {
-    size_t diff = subject->dat - subject->alloc;
+    size_t diff = (size_t)(subject->dat - subject->alloc);
     memmove(subject->alloc, subject->dat, subject->len);
     subject->cap += diff;
     subject->dat  = subject->alloc;
