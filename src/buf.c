@@ -25,6 +25,7 @@ const char *error_messages[] = {
   "Unknown error",
   "Missing subject",
   "Missing source",
+  "Out of memory",
 };
 
 #define BUF_ERRNO_UNKNOWN         -1
@@ -38,6 +39,11 @@ static void (*_free)(void* ptr) = free;
 void buf_set_allocator(void *(*realloc)(void*,size_t), void (*free)(void*)) {
   _realloc = realloc;
   _free    = free;
+}
+
+void buf_get_allocator(void *(**realloc_fn)(void*,size_t), void (**free_fn)(void*)) {
+  if (realloc_fn) *realloc_fn = _realloc;
+  if (free_fn)    *free_fn    = _free;
 }
 
 const char *buf_error(int errno) {
@@ -61,8 +67,10 @@ int buf_append(struct buf *subject, const char *source, const size_t length) {
   // Initial alloc if blank buffer
   if (!subject->alloc) {
     size_t l = MAX(32, length);
-    subject->alloc = _realloc(NULL, l);
-    subject->dat   = subject->alloc;
+    char *alloc = _realloc(NULL, l);
+    if (!alloc) return BUF_ERRNO_OOM;
+    subject->alloc = alloc;
+    subject->dat   = alloc;
     subject->cap   = l;
     subject->len   = 0;
     goto lbl_buf_append_copy; // Simply skips cap checks
@@ -81,9 +89,12 @@ int buf_append(struct buf *subject, const char *source, const size_t length) {
 
   // Grow buffer if still not enough space: double, but never less than needed
   if ((subject->len + length) > subject->cap) {
-    subject->cap   = MAX(subject->len + length, MAX(32, subject->cap * 2));
-    subject->alloc = _realloc(subject->alloc, subject->cap);
-    subject->dat   = subject->alloc;
+    size_t cap = MAX(subject->len + length, MAX(32, subject->cap * 2));
+    char *alloc = _realloc(subject->alloc, cap);
+    if (!alloc) return BUF_ERRNO_OOM;
+    subject->cap   = cap;
+    subject->alloc = alloc;
+    subject->dat   = alloc;
   }
 
   // Add the data to the end

@@ -31,6 +31,19 @@ extern "C" {
 /// ---
 
 ///
+/// ### Constants
+///
+
+/// <details>
+///   <summary>BUF_ERRNO_OOM</summary>
+///
+///   The buffer could not be grown or allocated (out of memory)
+///<C
+#define BUF_ERRNO_OOM 3
+///>
+/// </details>
+
+///
 /// ### Structures
 ///
 
@@ -114,6 +127,18 @@ int buf_clear(struct buf *subject);
 ///    called only once at startup and prior to calling buf_* functions
 ///<C
 void buf_set_allocator(void *(*realloc)(void*,size_t), void (*free)(void*));
+///>
+/// </details>
+
+/// <details>
+///   <summary>buf_get_allocator(realloc_fn, free_fn)</summary>
+///
+///    Retrieves the currently installed allocator hooks. Either out-pointer may
+///    be NULL to ignore it. Intended for callers that temporarily install their
+///    own allocator with buf_set_allocator and need to restore the previous one
+///    afterwards
+///<C
+void buf_get_allocator(void *(**realloc_fn)(void*,size_t), void (**free_fn)(void*));
 ///>
 /// </details>
 
