@@ -46,14 +46,14 @@ void buf_get_allocator(void *(**realloc_fn)(void*,size_t), void (**free_fn)(void
   if (free_fn)    *free_fn    = _free;
 }
 
-const char *buf_error(int errno) {
+const char *buf_error(int err) {
 
   // No error
-  if (!errno) return NULL;
+  if (!err) return NULL;
 
   // Known error
-  if ((errno > 0) && ((size_t)errno < ARRAY_SIZE(error_messages))) {
-    return error_messages[errno];
+  if ((err > 0) && ((size_t)err < ARRAY_SIZE(error_messages))) {
+    return error_messages[err];
   }
 
   // Unknown error

@@ -54,12 +54,12 @@ struct buf {
 ### Methods
 
 <details>
-  <summary>buf_error(errno)</summary>
+  <summary>buf_error(err)</summary>
 
   Translates an error code into something human-readable (or null)
 
 ```C
-const char *buf_error(int errno);
+const char *buf_error(int err);
 ```
 
 </details>
