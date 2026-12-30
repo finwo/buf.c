@@ -8,7 +8,7 @@
 #define MIN(a,b) ((a)<(b)?(a):(b))
 #endif
 
-void test_basic() {
+static void test_basic(void) {
   struct buf *buf = malloc(sizeof(struct buf));
   buf_clear(buf);
 
@@ -42,6 +42,8 @@ void test_basic() {
 }
 
 int main(int argc, const char *argv[]) {
+  (void)argc;
+  (void)argv;
   buf_set_allocator(realloc, free);
 
   RUN(test_basic);

@@ -19,7 +19,7 @@ static void noop_free(void *ptr) {
   free(ptr);
 }
 
-void test_failed_initial_allocation() {
+static void test_failed_initial_allocation(void) {
   struct buf subject;
   memset(&subject, 0, sizeof subject);
 
@@ -36,7 +36,7 @@ void test_failed_initial_allocation() {
   ASSERT("OOM error is human-readable", strcmp(buf_error(BUF_ERRNO_OOM), "Out of memory") == 0);
 }
 
-void test_failed_grow_keeps_state() {
+static void test_failed_grow_keeps_state(void) {
   struct buf subject;
   char *alloc_before;
   char *dat_before;
@@ -69,7 +69,7 @@ void test_failed_grow_keeps_state() {
   buf_clear(&subject);
 }
 
-void test_usable_after_failed_grow() {
+static void test_usable_after_failed_grow(void) {
   struct buf subject;
   memset(&subject, 0, sizeof subject);
 
@@ -100,7 +100,7 @@ void test_usable_after_failed_grow() {
   buf_clear(&subject);
 }
 
-void test_get_allocator_returns_hooks() {
+static void test_get_allocator_returns_hooks(void) {
   void *(*realloc_fn)(void*,size_t);
   void (*free_fn)(void*);
 
@@ -130,6 +130,8 @@ void test_get_allocator_returns_hooks() {
 }
 
 int main(int argc, const char *argv[]) {
+  (void)argc;
+  (void)argv;
   buf_set_allocator(failing_realloc, noop_free);
 
   RUN(test_failed_initial_allocation);

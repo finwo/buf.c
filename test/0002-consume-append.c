@@ -6,7 +6,7 @@
 
 // Append paths after buf_consume moved dat past alloc
 
-void test_append_reuses_tail_capacity() {
+static void test_append_reuses_tail_capacity(void) {
   struct buf subject;
   memset(&subject, 0, sizeof subject);
 
@@ -24,7 +24,7 @@ void test_append_reuses_tail_capacity() {
   buf_clear(&subject);
 }
 
-void test_append_ejects_without_growing() {
+static void test_append_ejects_without_growing(void) {
   struct buf subject;
   memset(&subject, 0, sizeof subject);
 
@@ -44,6 +44,8 @@ void test_append_ejects_without_growing() {
 }
 
 int main(int argc, const char *argv[]) {
+  (void)argc;
+  (void)argv;
   buf_set_allocator(realloc, free);
 
   RUN(test_append_reuses_tail_capacity);

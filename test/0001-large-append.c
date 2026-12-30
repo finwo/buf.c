@@ -10,7 +10,7 @@ static char chunk[CHUNK_SIZE];
 
 // Regression: grow path used MAX(32, cap * 2), ignoring append length;
 // appends larger than 2x cap overran the allocation
-void test_large_append_grows_to_fit() {
+static void test_large_append_grows_to_fit(void) {
   struct buf subject;
   memset(&subject, 0, sizeof subject);
 
@@ -30,7 +30,7 @@ void test_large_append_grows_to_fit() {
 
 // After buf_consume, eject reclaims head space but can leave len + length
 // > cap, so the grow step must still size to fit the append
-void test_large_append_after_consume() {
+static void test_large_append_after_consume(void) {
   struct buf subject;
   memset(&subject, 0, sizeof subject);
 
@@ -54,6 +54,8 @@ void test_large_append_after_consume() {
 }
 
 int main(int argc, const char *argv[]) {
+  (void)argc;
+  (void)argv;
   buf_set_allocator(realloc, free);
 
   RUN(test_large_append_grows_to_fit);
